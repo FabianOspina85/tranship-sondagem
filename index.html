@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<!-- saved from url=(0152)https://ppl-ai-code-interpreter-files.s3.amazonaws.com/web/direct-files/c0fb8390d59a05a06c6571e0b49e0ce8/6dd8cc83-8f79-46e5-a951-06054e56afb8/index.html -->
+<html lang="pt"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tranship Sounding Dashboard</title>
+  <style>
+    :root {
+  /* Primitive Color Tokens */
+  --color-white: rgba(255, 255, 255, 1);
+  --color-black: rgba(0, 0, 0, 1);
+  --color-cream-50: rgba(252, 252, 249, 1);
+  --color-cream-100: rgba(255, 255, 253, 1);
+  --color-gray-200: rgba(245, 245, 245, 1);
+  --color-gray-300: rgba(167, 169, 169, 1);
+  --color-gray-400: rgba(119, 124, 124, 1);
+  --color-slate-500: rgba(98, 108, 113, 1);
+  --color-brown-600: rgba(94, 82, 64, 1);
+  --color-charcoal-700: rgba(31, 33, 33, 1);
+  --color-charcoal-800: rgba(38, 40, 40, 1);
+  --color-slate-900: rgba(19, 52, 59, 1);
+  --color-teal-300: rgba(50, 184, 198, 1);
+  --color-teal-400: rgba(45, 166, 178, 1);
+  --color-teal-500: rgba(33, 128, 141, 1);
+  --color-teal-600: rgba(29, 116, 128, 1);
+  --color-teal-700: rgba(26, 104, 115, 1);
+  --color-teal-800: rgba(41, 150, 161, 1);
+  --color-red-400: rgba(255, 84, 89, 1);
+  --color-red-500: rgba(192, 21, 47, 1);
+  --color-orange-400: rgba(230, 129, 97, 1);
+  --color-orange-500: rgba(168, 75, 47, 1);
+
+  /* RGB versions for opacity control */
+  --color-brown-600-rgb: 94, 82, 64;
+  --color-teal-500-rgb: 33, 128, 141;
+  --color-slate-900-rgb: 19, 52, 59;
+  --color-slate-500-rgb: 98, 108, 113;
+  --color-red-500-rgb: 192, 21, 47;
+  --color-red-400-rgb: 255, 84, 89;
+  --color-orange-500-rgb: 168, 75, 47;
+  --color-orange-400-rgb: 230, 129, 97;
+
+  /* Background color tokens (Light Mode) */
+  --color-bg-1: rgba(59, 130, 246, 0.08);
+  --color-bg-2: rgba(245, 158, 11, 0.08);
+  --color-bg-3: rgba(34, 197, 94, 0.08);
+  --color-bg-4: rgba(239, 68, 68, 0.08);
+  --color-bg-5: rgba(147, 51, 234, 0.08);
+  --color-bg-6: rgba(249, 115, 22, 0.08);
+  --color-bg-7: rgba(236, 72, 153, 0.08);
+  --color-bg-8: rgba(6, 182, 212, 0.08);
+
+  /* Semantic Color Tokens (Light Mode) */
+  --color-background: var(--color-cream-50);
+  --color-surface: var(--color-cream-100);
+  --color-text: var(--color-slate-900);
+  --color-text-secondary: var(--color-slate-500);
+  --color-primary: var(--color-teal-500);
+  --color-primary-hover: var(--color-teal-600);
+  --color-primary-active: var(--color-teal-700);
+  --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
+  --color-secondary-active: rgba(var(--color-brown-600-rgb), 0.25);
+  --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+  --color-btn-primary-text: var(--color-cream-50);
+  --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-card-border-inner: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-error: var(--color-red-500);
+  --color-success: var(--color-teal-500);
+  --color-warning: var(--color-orange-500);
+  --color-info: var(--color-slate-500);
+  --color-focus-ring: rgba(var(--color-teal-500-rgb), 0.4);
+  --color-select-caret: rgba(var(--color-slate-900-rgb), 0.8);
+
+  /* Common style patterns */
+  --focus-ring: 0 0 0 3px var(--color-focus-ring);
+  --focus-outline: 2px solid var(--color-primary);
+  --status-bg-opacity: 0.15;
+  --status-border-opacity: 0.25;
+
+  /* RGB versions for opacity control */
+  --color-success-rgb: 33, 128, 141;
+  --color-error-rgb: 192, 21, 47;
+  --color-warning-rgb: 168, 75, 47;
+  --color-info-rgb: 98, 108, 113;
+
+  /* Typography */
+  --font-family-base: "FKGroteskNeue", "Geist", "Inter", -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-family-mono: "Berkeley Mono", ui-monospace, SFMono-Regular, Menlo,
+    Monaco, Consolas, monospace;
+  --font-size-xs: 11px;
+  --font-size-sm: 12px;
+  --font-size-base: 14px;
+  --font-size-md: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 18px;
+  --font-size-2xl: 20px;
+  --font-size-3xl: 24px;
+  --font-size-4xl: 30px;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 550;
+  --font-weight-bold: 600;
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.5;
+  --letter-spacing-tight: -0.01em;
+
+  /* Spacing */
+  --space-0: 0;
+  --space-1: 1px;
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+
+  /* Border Radius */
+  --radius-sm: 6px;
+  --radius-base: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04),
+    0 2px 4px -1px rgba(0, 0, 0, 0.02);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.04),
+    0 4px 6px -2px rgba(0, 0, 0, 0.02);
+  --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.03);
+
+  /* Animation */
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Layout */
+  --container-sm: 640px;
+  --container-md: 768px;
+  --container-lg: 1024px;
+  --container-xl: 1280px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-gray-400-rgb: 119, 124, 124;
+    --color-teal-300-rgb: 50, 184, 198;
+    --color-gray-300-rgb: 167, 169, 169;
+    --color-gray-200-rgb: 245, 245, 245;
+
+    --color-bg-1: rgba(29, 78, 216, 0.15);
+    --color-bg-2: rgba(180, 83, 9, 0.15);
+    --color-bg-3: rgba(21, 128, 61, 0.15);
+    --color-bg-4: rgba(185, 28, 28, 0.15);
+    --color-bg-5: rgba(107, 33, 168, 0.15);
+    --color-bg-6: rgba(194, 65, 12, 0.15);
+    --color-bg-7: rgba(190, 24, 93, 0.15);
+    --color-bg-8: rgba(8, 145, 178, 0.15);
+
+    --color-background: var(--color-charcoal-700);
+    --color-surface: var(--color-charcoal-800);
+    --color-text: var(--color-gray-200);
+    --color-text-secondary: rgba(var(--color-gray-300-rgb), 0.7);
+    --color-primary: var(--color-teal-300);
+    --color-primary-hover: var(--color-teal-400);
+    --color-primary-active: var(--color-teal-800);
+    --color-secondary: rgba(var(--color-gray-400-rgb), 0.15);
+    --color-secondary-hover: rgba(var(--color-gray-400-rgb), 0.25);
+    --color-secondary-active: rgba(var(--color-gray-400-rgb), 0.3);
+    --color-border: rgba(var(--color-gray-400-rgb), 0.3);
+    --color-error: var(--color-red-400);
+    --color-success: var(--color-teal-300);
+    --color-warning: var(--color-orange-400);
+    --color-info: var(--color-gray-300);
+    --color-focus-ring: rgba(var(--color-teal-300-rgb), 0.4);
+    --color-btn-primary-text: var(--color-slate-900);
+    --color-card-border: rgba(var(--color-gray-400-rgb), 0.2);
+    --color-card-border-inner: rgba(var(--color-gray-400-rgb), 0.15);
+    --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.1),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.15);
+    --color-select-caret: rgba(var(--color-gray-200-rgb), 0.8);
+
+    --color-success-rgb: var(--color-teal-300-rgb);
+    --color-error-rgb: var(--color-red-400-rgb);
+    --color-warning-rgb: var(--color-orange-400-rgb);
+    --color-info-rgb: var(--color-gray-300-rgb);
+  }
+}
+
+@font-face {
+  font-family: 'FKGroteskNeue';
+  src: url('https://r2cdn.perplexity.ai/fonts/FKGroteskNeue.woff2')
+    format('woff2');
+}
+
+html {
+  font-size: var(--font-size-base);
+  font-family: var(--font-family-base);
+  line-height: var(--line-height-normal);
+  color: var(--color-text);
+  background-color: var(--color-background);
+  -webkit-font-smoothing: antialiased;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+  color: var(--color-text);
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+h1 { font-size: var(--font-size-4xl); }
+h2 { font-size: var(--font-size-3xl); }
+h3 { font-size: var(--font-size-2xl); }
+
+/* Custom Styles */
+.app-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-24);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-32);
+  padding-bottom: var(--space-16);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.logo {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+}
+
+.language-toggle {
+  display: flex;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-10) var(--space-20);
+  border-radius: var(--radius-base);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all var(--duration-normal) var(--ease-standard);
+  border: none;
+  text-decoration: none;
+}
+
+.btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: var(--color-btn-primary-text);
+}
+
+.btn-primary:hover {
+  background: var(--color-primary-hover);
+}
+
+.btn-secondary {
+  background: var(--color-secondary);
+  color: var(--color-text);
+}
+
+.btn-secondary:hover {
+  background: var(--color-secondary-hover);
+}
+
+.btn-secondary.active {
+  background: var(--color-primary);
+  color: var(--color-btn-primary-text);
+}
+
+.btn-sm {
+  padding: var(--space-6) var(--space-12);
+  font-size: var(--font-size-sm);
+}
+
+.vessel-selection {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--space-20);
+  margin-top: var(--space-24);
+}
+
+.vessel-card {
+  background: var(--color-surface);
+  border: 2px solid var(--color-card-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-32);
+  cursor: pointer;
+  transition: all var(--duration-normal) var(--ease-standard);
+  text-align: center;
+}
+
+.vessel-card:hover {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.vessel-card h3 {
+  margin-bottom: var(--space-8);
+}
+
+.vessel-card p {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  margin: 0;
+}
+
+.form-section {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: var(--space-24);
+  margin-top: var(--space-24);
+  border: 1px solid var(--color-card-border);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--space-16);
+  margin-bottom: var(--space-24);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: var(--space-8);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+}
+
+.form-control {
+  display: block;
+  width: 100%;
+  padding: var(--space-10) var(--space-12);
+  font-size: var(--font-size-md);
+  line-height: 1.5;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-base);
+  transition: border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+.form-control:focus {
+  border-color: var(--color-primary);
+  outline: var(--focus-outline);
+}
+
+select.form-control {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23134252' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--space-12) center;
+  background-size: 16px;
+  padding-right: var(--space-32);
+}
+
+@media (prefers-color-scheme: dark) {
+  select.form-control {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23f5f5f5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  }
+}
+
+.tank-buttons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--space-12);
+  margin-bottom: var(--space-24);
+}
+
+.tank-btn {
+  padding: var(--space-12) var(--space-16);
+  background: var(--color-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-base);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-standard);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+}
+
+.tank-btn:hover {
+  background: var(--color-secondary-hover);
+}
+
+.tank-btn.selected {
+  background: var(--color-primary);
+  color: var(--color-btn-primary-text);
+  border-color: var(--color-primary);
+}
+
+.sounding-input-section {
+  background: var(--color-bg-1);
+  padding: var(--space-20);
+  border-radius: var(--radius-base);
+  margin-bottom: var(--space-24);
+}
+
+.result-display {
+  background: var(--color-bg-3);
+  padding: var(--space-16);
+  border-radius: var(--radius-base);
+  margin-top: var(--space-16);
+  border: 1px solid var(--color-success);
+}
+
+.result-display h4 {
+  margin-bottom: var(--space-8);
+  color: var(--color-success);
+}
+
+.result-value {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+}
+
+.soundings-list {
+  margin-top: var(--space-24);
+}
+
+.sounding-item {
+  background: var(--color-surface);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-base);
+  padding: var(--space-16);
+  margin-bottom: var(--space-12);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sounding-info {
+  flex: 1;
+}
+
+.sounding-info strong {
+  color: var(--color-primary);
+  margin-right: var(--space-8);
+}
+
+.signature-section {
+  margin-top: var(--space-32);
+  padding: var(--space-24);
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-card-border);
+}
+
+.signature-canvas {
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-base);
+  cursor: crosshair;
+  display: block;
+  width: 100%;
+  background: var(--color-background);
+}
+
+.signature-controls {
+  display: flex;
+  gap: var(--space-12);
+  margin-top: var(--space-16);
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-12);
+  margin-top: var(--space-24);
+  flex-wrap: wrap;
+}
+
+.back-btn {
+  margin-bottom: var(--space-24);
+}
+
+.hidden {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .app-container {
+    padding: var(--space-16);
+  }
+  
+  .header {
+    flex-direction: column;
+    gap: var(--space-16);
+    align-items: flex-start;
+  }
+  
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .vessel-selection {
+    grid-template-columns: 1fr;
+  }
+}
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <header class="header">
+      <div class="logo">TRANSHIP</div>
+      <div class="language-toggle">
+        <button class="btn btn-secondary btn-sm active" id="langPt">PT</button>
+        <button class="btn btn-secondary btn-sm" id="langEn">EN</button>
+      </div>
+    </header>
+
+    <!-- Vessel Selection Screen -->
+    <div id="vesselSelectionScreen">
+      <h2 id="selectVesselTitle">Selecione a Embarcação</h2>
+      <div class="vessel-selection" id="vesselList"><div class="vessel-card">
+          <h3>Poderoso</h3>
+          <p></p>
+        </div><div class="vessel-card">
+          <h3>Marrento</h3>
+          <p></p>
+        </div><div class="vessel-card">
+          <h3>Fissurado</h3>
+          <p></p>
+        </div><div class="vessel-card">
+          <h3>Arrojado</h3>
+          <p>Lite Modo</p>
+        </div></div>
+    </div>
+
+    <!-- Sounding Form Screen -->
+    <div id="soundingFormScreen" class="hidden">
+      <button class="btn btn-secondary back-btn" id="backBtn">← <span id="backText">Voltar</span></button>
+      
+      <div class="form-section">
+        <h3 id="formTitle">Formulário de Sondagem</h3>
+        
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label" id="clientLabel">Cliente</label>
+            <input type="text" class="form-control" id="clientInput" placeholder="">
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" id="employeeLabel">Funcionário</label>
+            <input type="text" class="form-control" id="employeeInput" placeholder="">
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" id="dateLabel">Data</label>
+            <input type="date" class="form-control" id="dateInput">
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" id="timeLabel">Hora</label>
+            <input type="time" class="form-control" id="timeInput">
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" id="locationLabel">Local</label>
+            <input type="text" class="form-control" id="locationInput" placeholder="">
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" id="vesselLabel">Embarcação</label>
+            <input type="text" class="form-control" id="vesselInput" readonly="">
+          </div>
+        </div>
+
+        <h4 id="tankSelectionTitle">Selecione o Tanque</h4>
+        <div class="tank-buttons" id="tankButtons"></div>
+
+        <div class="sounding-input-section" id="soundingInputSection">
+          <div class="form-group">
+            <label class="form-label" id="soundingDepthLabel">Profundidade de Sondagem (cm)</label>
+            <input type="number" class="form-control" id="soundingDepthInput" placeholder="0" step="0.1" min="0">
+          </div>
+          
+          <div id="manualVolumeSection" class="form-group hidden">
+            <label class="form-label" id="manualVolumeLabel">Volume (litros)</label>
+            <input type="number" class="form-control" id="manualVolumeInput" placeholder="0" step="1" min="0">
+          </div>
+          
+          <div id="resultDisplay" class="result-display hidden">
+            <h4 id="resultTitle">Volume Calculado</h4>
+            <div class="result-value" id="resultValue">0 L</div>
+          </div>
+          
+          <button class="btn btn-primary" id="addSoundingBtn" style="margin-top: 16px;">Adicionar Sondagem</button>
+        </div>
+
+        <div class="soundings-list">
+          <h4 id="soundingsListTitle">Lista de Sondagens</h4>
+          <div id="soundingsList"></div>
+        </div>
+      </div>
+
+      <div class="signature-section">
+        <h3 id="signatureTitle">Assinatura</h3>
+        <canvas id="signatureCanvas" class="signature-canvas" width="800" height="200"></canvas>
+        <div class="signature-controls">
+          <button class="btn btn-secondary" id="clearSignatureBtn">Limpar Assinatura</button>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="exportPdfBtn">Exportar PDF</button>
+        <button class="btn btn-secondary" id="clearDataBtn">Limpar Dados</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./index_files/jspdf.umd.min.js.transferir"></script>
+  <script>
+    // Application State
+    const appState = {
+      currentLanguage: 'pt',
+      selectedVessel: null,
+      selectedTank: null,
+      soundings: [],
+      formData: {
+        client: '',
+        employee: '',
+        date: '',
+        time: '',
+        location: '',
+        vessel: ''
+      }
+    };
+
+    // Vessel Data
+    const vessels = [
+      {
+        code: 'poderoso',
+        name_pt: 'Poderoso',
+        name_en: 'Powerful',
+        tanks: [
+          { id: 1, name_pt: 'Tanque 1', name_en: 'Tank 1', type_pt: 'Óleo Diesel', type_en: 'Diesel Oil', curve_points: [[0,0], [10,2000], [20,4000], [30,6000], [40,8000]] }
+        ]
+      },
+      {
+        code: 'marrento',
+        name_pt: 'Marrento',
+        name_en: 'Seasick',
+        tanks: [
+          { id: 1, name_pt: 'Tanque 1', name_en: 'Tank 1', type_pt: 'Óleo Diesel', type_en: 'Diesel Oil', curve_points: [[0,0], [10,2000], [20,4000], [30,6000], [40,8000]] }
+        ]
+      },
+      {
+        code: 'fissurado',
+        name_pt: 'Fissurado',
+        name_en: 'Cracked',
+        tanks: [
+          { id: 1, name_pt: 'Tanque 1', name_en: 'Tank 1', type_pt: 'Óleo Diesel', type_en: 'Diesel Oil', curve_points: [[0,0], [10,2000], [20,4000], [30,6000], [40,8000]] }
+        ]
+      },
+      {
+        code: 'arrojado',
+        name_pt: 'Arrojado',
+        name_en: 'Daring',
+        mode: 'lite',
+        tanks: [
+          { id: 2, name_pt: 'Tanque 2', name_en: 'Tank 2', type_pt: 'Óleo Diesel', type_en: 'Diesel Oil', curve_points: [[0,0], [5,1200], [10,2400], [15,3600], [20,4800], [25,6000], [30,7200], [35,8400], [40,9600]] },
+          { id: 3, name_pt: 'Tanque 3', name_en: 'Tank 3', type_pt: 'Óleo Diesel', type_en: 'Diesel Oil', curve_points: [[0,0], [5,1100], [10,2200], [15,3300], [20,4400], [25,5500], [30,6600], [35,7700], [40,8800]] },
+          { id: 6, name_pt: 'Tanque 6', name_en: 'Tank 6', type_pt: 'Óleo Diesel', type_en: 'Diesel Oil', curve_points: [[0,0], [5,1150], [10,2300], [15,3450], [20,4600], [25,5750], [30,6900], [35,8050], [40,9200]] },
+          { id: 7, name_pt: 'Tanque 7', name_en: 'Tank 7', type_pt: 'Óleo Diesel', type_en: 'Diesel Oil', curve_points: [[0,0], [5,1150], [10,2300], [15,3450], [20,4600], [25,5750], [30,6900], [35,8050], [40,9200]] },
+          { id: 8, name_pt: 'Tanque 8', name_en: 'Tank 8', type_pt: 'Óleo Diesel', type_en: 'Diesel Oil', curve_points: [[0,0], [5,1250], [10,2500], [15,3750], [20,5000], [25,6250], [30,7500], [35,8750], [40,10000]] },
+          { id: 9, name_pt: 'Tanque 9', name_en: 'Tank 9', type_pt: 'Óleo Diesel', type_en: 'Diesel Oil', curve_points: [[0,0], [5,1250], [10,2500], [15,3750], [20,5000], [25,6250], [30,7500], [35,8750], [40,10000]] },
+          { id: 10, name_pt: 'Tanque 10 (Visor)', name_en: 'Tank 10 (Sight Glass)', type_pt: 'Óleo Diesel Diário', type_en: 'Daily Diesel Oil', manual_input: true },
+          { id: 11, name_pt: 'Tanque 11 (Visor)', name_en: 'Tank 11 (Sight Glass)', type_pt: 'Óleo Diesel Diário', type_en: 'Daily Diesel Oil', manual_input: true }
+        ]
+      }
+    ];
+
+    // Translations
+    const translations = {
+      pt: {
+        title: 'Dashboard de Sondagem Tranship',
+        select_vessel: 'Selecione a Embarcação',
+        client: 'Cliente',
+        employee: 'Funcionário',
+        date: 'Data',
+        time: 'Hora',
+        location: 'Local',
+        vessel: 'Embarcação',
+        mode: 'Modo',
+        lite: 'Lite',
+        tank: 'Tanque',
+        tank_selection: 'Selecione o Tanque',
+        sounding_depth: 'Profundidade de Sondagem (cm)',
+        volume: 'Volume (litros)',
+        manual_volume: 'Volume (litros)',
+        signature: 'Assinatura',
+        export_pdf: 'Exportar PDF',
+        clear_data: 'Limpar Dados',
+        add_sounding: 'Adicionar Sondagem',
+        soundings_list: 'Lista de Sondagens',
+        back: 'Voltar',
+        form_title: 'Formulário de Sondagem',
+        clear_signature: 'Limpar Assinatura',
+        calculated_volume: 'Volume Calculado',
+        depth: 'Profundidade',
+        pdf_title: 'Relatório de Sondagem de Tanques',
+        pdf_vessel_info: 'Informações da Embarcação',
+        pdf_soundings: 'Medições de Sondagem',
+        pdf_signature: 'Assinatura'
+      },
+      en: {
+        title: 'Tranship Sounding Dashboard',
+        select_vessel: 'Select Vessel',
+        client: 'Client',
+        employee: 'Employee',
+        date: 'Date',
+        time: 'Time',
+        location: 'Location',
+        vessel: 'Vessel',
+        mode: 'Mode',
+        lite: 'Lite',
+        tank: 'Tank',
+        tank_selection: 'Select Tank',
+        sounding_depth: 'Sounding Depth (cm)',
+        volume: 'Volume (liters)',
+        manual_volume: 'Volume (liters)',
+        signature: 'Signature',
+        export_pdf: 'Export PDF',
+        clear_data: 'Clear Data',
+        add_sounding: 'Add Sounding',
+        soundings_list: 'Soundings List',
+        back: 'Back',
+        form_title: 'Sounding Form',
+        clear_signature: 'Clear Signature',
+        calculated_volume: 'Calculated Volume',
+        depth: 'Depth',
+        pdf_title: 'Tank Sounding Report',
+        pdf_vessel_info: 'Vessel Information',
+        pdf_soundings: 'Sounding Measurements',
+        pdf_signature: 'Signature'
+      }
+    };
+
+    // Get translation
+    function t(key) {
+      return translations[appState.currentLanguage][key] || key;
+    }
+
+    // Initialize app
+    function init() {
+      renderVesselSelection();
+      setupEventListeners();
+      setupSignatureCanvas();
+      setCurrentDateTime();
+      updateLanguage();
+    }
+
+    // Set current date and time
+    function setCurrentDateTime() {
+      const now = new Date();
+      const dateStr = now.toISOString().split('T')[0];
+      const timeStr = now.toTimeString().slice(0, 5);
+      document.getElementById('dateInput').value = dateStr;
+      document.getElementById('timeInput').value = timeStr;
+    }
+
+    // Render vessel selection
+    function renderVesselSelection() {
+      const vesselList = document.getElementById('vesselList');
+      vesselList.innerHTML = '';
+      
+      vessels.forEach(vessel => {
+        const card = document.createElement('div');
+        card.className = 'vessel-card';
+        card.innerHTML = `
+          <h3>${appState.currentLanguage === 'pt' ? vessel.name_pt : vessel.name_en}</h3>
+          <p>${vessel.mode === 'lite' ? t('lite') + ' ' + t('mode') : ''}</p>
+        `;
+        card.onclick = () => selectVessel(vessel);
+        vesselList.appendChild(card);
+      });
+    }
+
+    // Select vessel
+    function selectVessel(vessel) {
+      appState.selectedVessel = vessel;
+      document.getElementById('vesselInput').value = appState.currentLanguage === 'pt' ? vessel.name_pt : vessel.name_en;
+      appState.formData.vessel = appState.currentLanguage === 'pt' ? vessel.name_pt : vessel.name_en;
+      
+      renderTankButtons();
+      showScreen('soundingFormScreen');
+    }
+
+    // Render tank buttons
+    function renderTankButtons() {
+      const tankButtons = document.getElementById('tankButtons');
+      tankButtons.innerHTML = '';
+      
+      if (!appState.selectedVessel) return;
+      
+      appState.selectedVessel.tanks.forEach(tank => {
+        const btn = document.createElement('button');
+        btn.className = 'tank-btn';
+        btn.textContent = appState.currentLanguage === 'pt' ? tank.name_pt : tank.name_en;
+        btn.onclick = () => selectTank(tank);
+        tankButtons.appendChild(btn);
+      });
+    }
+
+    // Select tank
+    function selectTank(tank) {
+      appState.selectedTank = tank;
+      
+      // Update button styles
+      document.querySelectorAll('.tank-btn').forEach(btn => {
+        btn.classList.remove('selected');
+      });
+      event.target.classList.add('selected');
+      
+      // Show/hide manual volume input
+      const manualSection = document.getElementById('manualVolumeSection');
+      const soundingDepthInput = document.getElementById('soundingDepthInput');
+      
+      if (tank.manual_input) {
+        manualSection.classList.remove('hidden');
+        soundingDepthInput.value = '';
+        soundingDepthInput.disabled = true;
+        document.getElementById('manualVolumeInput').disabled = false;
+      } else {
+        manualSection.classList.add('hidden');
+        soundingDepthInput.disabled = false;
+        document.getElementById('manualVolumeInput').disabled = true;
+      }
+      
+      // Clear result display
+      document.getElementById('resultDisplay').classList.add('hidden');
+    }
+
+    // Linear interpolation
+    function interpolateVolume(depth, curvePoints) {
+      if (!curvePoints || curvePoints.length === 0) return 0;
+      
+      // Find the two points to interpolate between
+      for (let i = 0; i < curvePoints.length - 1; i++) {
+        const [d1, v1] = curvePoints[i];
+        const [d2, v2] = curvePoints[i + 1];
+        
+        if (depth >= d1 && depth <= d2) {
+          // Linear interpolation
+          const ratio = (depth - d1) / (d2 - d1);
+          return v1 + ratio * (v2 - v1);
+        }
+      }
+      
+      // If depth is beyond the curve, return the last value
+      if (depth > curvePoints[curvePoints.length - 1][0]) {
+        return curvePoints[curvePoints.length - 1][1];
+      }
+      
+      return 0;
+    }
+
+    // Calculate volume from depth
+    function calculateVolume() {
+      if (!appState.selectedTank) return;
+      
+      let volume = 0;
+      
+      if (appState.selectedTank.manual_input) {
+        volume = parseFloat(document.getElementById('manualVolumeInput').value) || 0;
+      } else {
+        const depth = parseFloat(document.getElementById('soundingDepthInput').value);
+        if (isNaN(depth) || depth < 0) return;
+        
+        volume = interpolateVolume(depth, appState.selectedTank.curve_points);
+      }
+      
+      // Display result
+      const resultDisplay = document.getElementById('resultDisplay');
+      const resultValue = document.getElementById('resultValue');
+      resultValue.textContent = `${Math.round(volume)} L`;
+      resultDisplay.classList.remove('hidden');
+    }
+
+    // Add sounding
+    function addSounding() {
+      if (!appState.selectedTank) {
+        alert('Please select a tank first');
+        return;
+      }
+      
+      let depth = 0;
+      let volume = 0;
+      
+      if (appState.selectedTank.manual_input) {
+        volume = parseFloat(document.getElementById('manualVolumeInput').value) || 0;
+        if (volume === 0) {
+          alert(appState.currentLanguage === 'pt' ? 'Por favor, insira o volume' : 'Please enter the volume');
+          return;
+        }
+      } else {
+        depth = parseFloat(document.getElementById('soundingDepthInput').value);
+        if (isNaN(depth) || depth < 0) {
+          alert(appState.currentLanguage === 'pt' ? 'Por favor, insira uma profundidade válida' : 'Please enter a valid depth');
+          return;
+        }
+        volume = interpolateVolume(depth, appState.selectedTank.curve_points);
+      }
+      
+      // Update form data
+      appState.formData.client = document.getElementById('clientInput').value;
+      appState.formData.employee = document.getElementById('employeeInput').value;
+      appState.formData.date = document.getElementById('dateInput').value;
+      appState.formData.time = document.getElementById('timeInput').value;
+      appState.formData.location = document.getElementById('locationInput').value;
+      
+      const sounding = {
+        tank: appState.currentLanguage === 'pt' ? appState.selectedTank.name_pt : appState.selectedTank.name_en,
+        tankType: appState.currentLanguage === 'pt' ? appState.selectedTank.type_pt : appState.selectedTank.type_en,
+        depth: depth,
+        volume: Math.round(volume),
+        manualInput: appState.selectedTank.manual_input || false
+      };
+      
+      appState.soundings.push(sounding);
+      renderSoundingsList();
+      
+      // Clear inputs
+      document.getElementById('soundingDepthInput').value = '';
+      document.getElementById('manualVolumeInput').value = '';
+      document.getElementById('resultDisplay').classList.add('hidden');
+    }
+
+    // Render soundings list
+    function renderSoundingsList() {
+      const soundingsList = document.getElementById('soundingsList');
+      soundingsList.innerHTML = '';
+      
+      appState.soundings.forEach((sounding, index) => {
+        const item = document.createElement('div');
+        item.className = 'sounding-item';
+        
+        const depthText = sounding.manualInput ? 
+          `${t('manual_volume')}: ${sounding.volume} L` : 
+          `${t('depth')}: ${sounding.depth} cm → ${sounding.volume} L`;
+        
+        item.innerHTML = `
+          <div class="sounding-info">
+            <strong>${sounding.tank}</strong> (${sounding.tankType})<br>
+            ${depthText}
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="removeSounding(${index})">×</button>
+        `;
+        soundingsList.appendChild(item);
+      });
+    }
+
+    // Remove sounding
+    function removeSounding(index) {
+      appState.soundings.splice(index, 1);
+      renderSoundingsList();
+    }
+
+    // Clear all data
+    function clearAllData() {
+      if (confirm(appState.currentLanguage === 'pt' ? 'Tem certeza que deseja limpar todos os dados?' : 'Are you sure you want to clear all data?')) {
+        appState.soundings = [];
+        appState.formData = {
+          client: '',
+          employee: '',
+          date: '',
+          time: '',
+          location: '',
+          vessel: ''
+        };
+        
+        document.getElementById('clientInput').value = '';
+        document.getElementById('employeeInput').value = '';
+        document.getElementById('locationInput').value = '';
+        document.getElementById('soundingDepthInput').value = '';
+        document.getElementById('manualVolumeInput').value = '';
+        
+        setCurrentDateTime();
+        renderSoundingsList();
+        clearSignature();
+      }
+    }
+
+    // Signature canvas
+    let isDrawing = false;
+    let signatureCanvas, signatureCtx;
+
+    function setupSignatureCanvas() {
+      signatureCanvas = document.getElementById('signatureCanvas');
+      signatureCtx = signatureCanvas.getContext('2d');
+      
+      signatureCanvas.addEventListener('mousedown', startDrawing);
+      signatureCanvas.addEventListener('mousemove', draw);
+      signatureCanvas.addEventListener('mouseup', stopDrawing);
+      signatureCanvas.addEventListener('mouseout', stopDrawing);
+      
+      // Touch events
+      signatureCanvas.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        const touch = e.touches[0];
+        const mouseEvent = new MouseEvent('mousedown', {
+          clientX: touch.clientX,
+          clientY: touch.clientY
+        });
+        signatureCanvas.dispatchEvent(mouseEvent);
+      });
+      
+      signatureCanvas.addEventListener('touchmove', (e) => {
+        e.preventDefault();
+        const touch = e.touches[0];
+        const mouseEvent = new MouseEvent('mousemove', {
+          clientX: touch.clientX,
+          clientY: touch.clientY
+        });
+        signatureCanvas.dispatchEvent(mouseEvent);
+      });
+      
+      signatureCanvas.addEventListener('touchend', (e) => {
+        e.preventDefault();
+        const mouseEvent = new MouseEvent('mouseup', {});
+        signatureCanvas.dispatchEvent(mouseEvent);
+      });
+    }
+
+    function startDrawing(e) {
+      isDrawing = true;
+      const rect = signatureCanvas.getBoundingClientRect();
+      signatureCtx.beginPath();
+      signatureCtx.moveTo(e.clientX - rect.left, e.clientY - rect.top);
+    }
+
+    function draw(e) {
+      if (!isDrawing) return;
+      
+      const rect = signatureCanvas.getBoundingClientRect();
+      signatureCtx.lineTo(e.clientX - rect.left, e.clientY - rect.top);
+      signatureCtx.strokeStyle = '#134252';
+      signatureCtx.lineWidth = 2;
+      signatureCtx.lineCap = 'round';
+      signatureCtx.stroke();
+    }
+
+    function stopDrawing() {
+      isDrawing = false;
+    }
+
+    function clearSignature() {
+      signatureCtx.clearRect(0, 0, signatureCanvas.width, signatureCanvas.height);
+    }
+
+    // Export PDF
+    async function exportPDF() {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+      
+      let yPos = 20;
+      
+      // Title
+      doc.setFontSize(20);
+      doc.setFont('helvetica', 'bold');
+      doc.text(t('pdf_title'), 105, yPos, { align: 'center' });
+      yPos += 15;
+      
+      // Vessel info section
+      doc.setFontSize(14);
+      doc.text(t('pdf_vessel_info'), 20, yPos);
+      yPos += 10;
+      
+      doc.setFontSize(11);
+      doc.setFont('helvetica', 'normal');
+      doc.text(`${t('client')}: ${appState.formData.client || 'N/A'}`, 20, yPos);
+      yPos += 7;
+      doc.text(`${t('employee')}: ${appState.formData.employee || 'N/A'}`, 20, yPos);
+      yPos += 7;
+      doc.text(`${t('date')}: ${appState.formData.date || 'N/A'}`, 20, yPos);
+      yPos += 7;
+      doc.text(`${t('time')}: ${appState.formData.time || 'N/A'}`, 20, yPos);
+      yPos += 7;
+      doc.text(`${t('location')}: ${appState.formData.location || 'N/A'}`, 20, yPos);
+      yPos += 7;
+      doc.text(`${t('vessel')}: ${appState.formData.vessel || 'N/A'}`, 20, yPos);
+      yPos += 15;
+      
+      // Soundings section
+      doc.setFontSize(14);
+      doc.setFont('helvetica', 'bold');
+      doc.text(t('pdf_soundings'), 20, yPos);
+      yPos += 10;
+      
+      doc.setFontSize(11);
+      doc.setFont('helvetica', 'normal');
+      
+      if (appState.soundings.length === 0) {
+        doc.text('No soundings recorded', 20, yPos);
+        yPos += 7;
+      } else {
+        appState.soundings.forEach((sounding, index) => {
+          const depthText = sounding.manualInput ? 
+            `${t('manual_volume')}: ${sounding.volume} L` : 
+            `${t('depth')}: ${sounding.depth} cm - ${t('volume')}: ${sounding.volume} L`;
+          
+          doc.text(`${index + 1}. ${sounding.tank} (${sounding.tankType})`, 20, yPos);
+          yPos += 6;
+          doc.text(`   ${depthText}`, 25, yPos);
+          yPos += 8;
+          
+          // Check if we need a new page
+          if (yPos > 250) {
+            doc.addPage();
+            yPos = 20;
+          }
+        });
+      }
+      
+      yPos += 10;
+      
+      // Signature section
+      if (yPos > 200) {
+        doc.addPage();
+        yPos = 20;
+      }
+      
+      doc.setFontSize(14);
+      doc.setFont('helvetica', 'bold');
+      doc.text(t('pdf_signature'), 20, yPos);
+      yPos += 10;
+      
+      // Add signature image
+      const signatureData = signatureCanvas.toDataURL('image/png');
+      doc.addImage(signatureData, 'PNG', 20, yPos, 170, 42);
+      
+      // Save PDF
+      const fileName = `Sounding_Report_${appState.formData.vessel}_${appState.formData.date}.pdf`;
+      doc.save(fileName);
+    }
+
+    // Show/hide screens
+    function showScreen(screenId) {
+      document.getElementById('vesselSelectionScreen').classList.add('hidden');
+      document.getElementById('soundingFormScreen').classList.add('hidden');
+      document.getElementById(screenId).classList.remove('hidden');
+    }
+
+    // Update language
+    function updateLanguage() {
+      document.getElementById('selectVesselTitle').textContent = t('select_vessel');
+      document.getElementById('clientLabel').textContent = t('client');
+      document.getElementById('employeeLabel').textContent = t('employee');
+      document.getElementById('dateLabel').textContent = t('date');
+      document.getElementById('timeLabel').textContent = t('time');
+      document.getElementById('locationLabel').textContent = t('location');
+      document.getElementById('vesselLabel').textContent = t('vessel');
+      document.getElementById('tankSelectionTitle').textContent = t('tank_selection');
+      document.getElementById('soundingDepthLabel').textContent = t('sounding_depth');
+      document.getElementById('manualVolumeLabel').textContent = t('manual_volume');
+      document.getElementById('resultTitle').textContent = t('calculated_volume');
+      document.getElementById('addSoundingBtn').textContent = t('add_sounding');
+      document.getElementById('soundingsListTitle').textContent = t('soundings_list');
+      document.getElementById('signatureTitle').textContent = t('signature');
+      document.getElementById('clearSignatureBtn').textContent = t('clear_signature');
+      document.getElementById('exportPdfBtn').textContent = t('export_pdf');
+      document.getElementById('clearDataBtn').textContent = t('clear_data');
+      document.getElementById('backText').textContent = t('back');
+      document.getElementById('formTitle').textContent = t('form_title');
+      
+      // Update language buttons
+      document.querySelectorAll('.language-toggle .btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      
+      if (appState.currentLanguage === 'pt') {
+        document.getElementById('langPt').classList.add('active');
+      } else {
+        document.getElementById('langEn').classList.add('active');
+      }
+      
+      // Re-render vessel selection and tanks
+      renderVesselSelection();
+      if (appState.selectedVessel) {
+        renderTankButtons();
+        document.getElementById('vesselInput').value = appState.currentLanguage === 'pt' ? 
+          appState.selectedVessel.name_pt : appState.selectedVessel.name_en;
+      }
+      renderSoundingsList();
+    }
+
+    // Event listeners
+    function setupEventListeners() {
+      document.getElementById('langPt').addEventListener('click', () => {
+        appState.currentLanguage = 'pt';
+        updateLanguage();
+      });
+      
+      document.getElementById('langEn').addEventListener('click', () => {
+        appState.currentLanguage = 'en';
+        updateLanguage();
+      });
+      
+      document.getElementById('backBtn').addEventListener('click', () => {
+        showScreen('vesselSelectionScreen');
+        appState.selectedVessel = null;
+        appState.selectedTank = null;
+      });
+      
+      document.getElementById('soundingDepthInput').addEventListener('input', calculateVolume);
+      document.getElementById('addSoundingBtn').addEventListener('click', addSounding);
+      document.getElementById('clearSignatureBtn').addEventListener('click', clearSignature);
+      document.getElementById('exportPdfBtn').addEventListener('click', exportPDF);
+      document.getElementById('clearDataBtn').addEventListener('click', clearAllData);
+    }
+
+    // Initialize app on load
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+
+</body></html>
